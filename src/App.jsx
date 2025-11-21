@@ -72,8 +72,8 @@ const MatrixMathGuide = () => {
   ];
 
   return (
-    <div className="space-y-8 max-w-5xl mx-auto">
-      <div className="flex flex-wrap gap-2 justify-center mb-8">
+    <div className="matrix-math-guide">
+      <div className="sections-container">
         {sections.map(sec => (
           <button 
             key={sec.id}
@@ -82,7 +82,7 @@ const MatrixMathGuide = () => {
               setHoveredRow(null);
               setHoveredCol(null);
             }}
-            className={`px-4 py-2 rounded-lg font-bold text-sm transition-all ${activeSection === sec.id ? 'bg-blue-600 text-white shadow-md' : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200'}`}
+            className={activeSection === sec.id ? 'active' : ''}
           >
             {sec.label}
           </button>
@@ -91,68 +91,68 @@ const MatrixMathGuide = () => {
 
       {/* --- Section 1: Dot Product --- */}
       {activeSection === 'dot' && (
-        <div className="bg-white p-8 rounded-xl shadow-sm border border-slate-200 animate-in fade-in slide-in-from-bottom-2">
-          <h3 className="text-xl font-bold text-slate-800 mb-4">The Dot Product (Inner Product)</h3>
-          <p className="text-slate-600 mb-6">
+        <div className="card">
+          <h3>The Dot Product (Inner Product)</h3>
+          <p>
             The fundamental operation. It measures similarity or alignment.
             <br />
             <strong>Rule:</strong> Zip matching teeth together. Multiply pairs, then sum.
           </p>
 
           {/* Calculation Visualization */}
-          <div className="flex flex-col items-center gap-8 mb-12">
-            <div className="flex items-center gap-4 font-mono text-xl md:text-2xl bg-slate-50 p-6 rounded-xl border border-slate-200">
-              <div className="flex flex-col gap-2">
+          <div className="calculation-visualization">
+            <div className="calculation-step">
+              <div className="vector">
                 {v1.map((val, i) => (
-                   <div key={i} className="w-12 h-12 flex items-center justify-center bg-blue-100 text-blue-800 border border-blue-200 rounded">
+                   <div key={i} className="vector-element blue">
                      {val}
                    </div>
                 ))}
               </div>
-              <div className="text-slate-400">·</div>
-              <div className="flex flex-col gap-2">
+              <div className="operator">·</div>
+              <div className="vector">
                 {v2.map((val, i) => (
-                   <div key={i} className="w-12 h-12 flex items-center justify-center bg-green-100 text-green-800 border border-green-200 rounded">
+                   <div key={i} className="vector-element green">
                      {val}
                    </div>
                 ))}
               </div>
-              <div className="text-slate-400">=</div>
-              <div className="flex flex-col gap-2 text-base md:text-lg">
+              <div className="operator">=</div>
+              <div className="calculation-breakdown">
                  {v1.map((val, i) => (
-                    <div key={i} className="h-12 flex items-center gap-2 text-slate-600">
-                      <span className="text-blue-600 font-bold">{val}</span>
+                    <div key={i} className="calculation-line">
+                      <span className="blue-text">{val}</span>
                       <span>×</span>
-                      <span className="text-green-600 font-bold">{v2[i]}</span>
+                      <span className="green-text">{v2[i]}</span>
                       <span>=</span>
-                      <span className="font-bold">{val * v2[i]}</span>
+                      <span>{val * v2[i]}</span>
                     </div>
                  ))}
               </div>
             </div>
-            <div className="flex items-center gap-4 bg-slate-900 text-white p-4 rounded-lg font-mono shadow-lg">
+            <div className="sum-total">
                <span>Sum:</span>
-               <span className="text-slate-400">4 + 10 + 18</span>
+               <span>4 + 10 + 18</span>
                <span>=</span>
-               <span className="text-yellow-400 font-bold text-2xl">32</span>
+               <span className="sum-result">32</span>
             </div>
           </div>
 
           {/* Similarity Visualization */}
-          <div className="bg-blue-50 p-6 rounded-xl border border-blue-100">
-            <h4 className="text-lg font-bold text-blue-800 mb-4 flex items-center gap-2">
-              <Brain className="w-5 h-5" />
+          <div className="similarity-visualization">
+            <h4>
+              <Brain style={{width: '1.25rem', height: '1.25rem'}} />
               Geometric Intuition: Similarity
             </h4>
-            <p className="text-sm text-slate-600 mb-6">
+            <p>
               If we normalize vectors, the Dot Product tells us the <strong>cosine similarity</strong>.
             </p>
             
-            <div className="grid md:grid-cols-3 gap-6 text-center">
+            <div className="similarity-grid">
               
               {/* Aligned */}
-              <div className="bg-white p-4 rounded-lg border border-slate-200 shadow-sm">
-                 <div className="h-24 flex items-center justify-center mb-2">
+              <div className="similarity-card">
+                 <div className="similarity-chart">
                     <svg width="80" height="80" viewBox="0 0 100 100">
                        <defs>
                          <marker id="arrowhead-g" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
@@ -166,36 +166,36 @@ const MatrixMathGuide = () => {
                        <line x1="10" y1="90" x2="70" y2="30" stroke="#2563eb" strokeWidth="3" strokeDasharray="4" markerEnd="url(#arrowhead-b)" />
                     </svg>
                  </div>
-                 <div className="font-bold text-green-600">Aligned</div>
-                 <div className="text-xs text-slate-500">Dot Product &gt; 0</div>
-                 <div className="text-xs text-slate-400 mt-1">"Similar"</div>
+                 <div className="similarity-label green-text">Aligned</div>
+                 <div className="similarity-value">Dot Product &gt; 0</div>
+                 <div className="similarity-interpretation">"Similar"</div>
               </div>
 
               {/* Orthogonal */}
-              <div className="bg-white p-4 rounded-lg border border-slate-200 shadow-sm">
-                 <div className="h-24 flex items-center justify-center mb-2">
+              <div className="similarity-card">
+                 <div className="similarity-chart">
                     <svg width="80" height="80" viewBox="0 0 100 100">
                        <line x1="10" y1="90" x2="90" y2="90" stroke="#16a34a" strokeWidth="3" markerEnd="url(#arrowhead-g)" />
                        <line x1="10" y1="90" x2="10" y2="10" stroke="#2563eb" strokeWidth="3" strokeDasharray="4" markerEnd="url(#arrowhead-b)" />
                        <rect x="10" y="80" width="10" height="10" fill="none" stroke="#94a3b8" />
                     </svg>
                  </div>
-                 <div className="font-bold text-slate-600">Orthogonal</div>
-                 <div className="text-xs text-slate-500">Dot Product = 0</div>
-                 <div className="text-xs text-slate-400 mt-1">"Unrelated"</div>
+                 <div className="similarity-label">Orthogonal</div>
+                 <div className="similarity-value">Dot Product = 0</div>
+                 <div className="similarity-interpretation">"Unrelated"</div>
               </div>
 
               {/* Opposing */}
-              <div className="bg-white p-4 rounded-lg border border-slate-200 shadow-sm">
-                 <div className="h-24 flex items-center justify-center mb-2">
+              <div className="similarity-card">
+                 <div className="similarity-chart">
                     <svg width="80" height="80" viewBox="0 0 100 100">
                        <line x1="50" y1="50" x2="90" y2="10" stroke="#16a34a" strokeWidth="3" markerEnd="url(#arrowhead-g)" />
                        <line x1="50" y1="50" x2="10" y2="90" stroke="#2563eb" strokeWidth="3" strokeDasharray="4" markerEnd="url(#arrowhead-b)" />
                     </svg>
                  </div>
-                 <div className="font-bold text-red-600">Opposing</div>
-                 <div className="text-xs text-slate-500">Dot Product &lt; 0</div>
-                 <div className="text-xs text-slate-400 mt-1">"Opposite"</div>
+                 <div className="similarity-label red-text">Opposing</div>
+                 <div className="similarity-value">Dot Product &lt; 0</div>
+                 <div className="similarity-interpretation">"Opposite"</div>
               </div>
 
             </div>
@@ -205,56 +205,56 @@ const MatrixMathGuide = () => {
 
       {/* --- Section 2: Matrix-Vector --- */}
       {activeSection === 'matvec' && (
-        <div className="bg-white p-8 rounded-xl shadow-sm border border-slate-200 animate-in fade-in slide-in-from-bottom-2">
-           <h3 className="text-xl font-bold text-slate-800 mb-4">Matrix-Vector Multiplication</h3>
-           <p className="text-slate-600 mb-8">
+        <div className="card">
+           <h3>Matrix-Vector Multiplication</h3>
+           <p>
              Used in <strong>Forward Pass</strong> (<em>Ax</em>). 
              <br />
              <strong>Analogy:</strong> "The Row-Bot". Matrix <strong>Rows</strong> attack the Vector.
            </p>
 
-           <div className="flex flex-col md:flex-row items-center justify-center gap-8 font-mono">
+           <div className="matrix-vector-visualization">
               
               {/* Matrix A */}
-              <div className="relative p-4 border-l-2 border-r-2 border-slate-800 rounded-lg">
-                 <div className="grid grid-rows-2 gap-4">
+              <div className="matrix-container">
+                 <div className="matrix">
                     {matA.map((row, i) => (
                        <div 
                           key={i} 
-                          className={`flex gap-4 p-2 rounded cursor-pointer transition-colors ${hoveredRow === i ? 'bg-blue-100 ring-2 ring-blue-400' : 'hover:bg-slate-50'}`}
+                          className={`matrix-row ${hoveredRow === i ? 'active' : ''}`}
                           onMouseEnter={() => setHoveredRow(i)}
                           onMouseLeave={() => setHoveredRow(null)}
                        >
                           {row.map((val, j) => (
-                             <div key={j} className="w-12 h-12 flex items-center justify-center bg-slate-100 rounded font-bold text-slate-700">
+                             <div key={j} className="matrix-element">
                                {val}
                              </div>
                           ))}
                        </div>
                     ))}
                  </div>
-                 <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-xs font-sans text-slate-500 font-bold">Matrix (2x2)</div>
+                 <div className="matrix-label">Matrix (2x2)</div>
               </div>
 
-              <div className="text-2xl text-slate-400">×</div>
+              <div className="operator">×</div>
 
               {/* Vector B */}
-              <div className="relative p-2 border-l-2 border-r-2 border-slate-800 rounded-lg">
-                  <div className="flex flex-col gap-4 p-2 bg-green-50 rounded ring-2 ring-green-200">
+              <div className="matrix-container">
+                  <div className="vector-container green">
                     {vecB.map((val, i) => (
-                        <div key={i} className="w-12 h-12 flex items-center justify-center bg-green-200 text-green-800 font-bold rounded">
+                        <div key={i} className="vector-element green">
                            {val}
                         </div>
                     ))}
                   </div>
-                  <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-xs font-sans text-slate-500 font-bold">Vector (2x1)</div>
+                  <div className="matrix-label">Vector (2x1)</div>
               </div>
 
-              <div className="text-2xl text-slate-400">=</div>
+              <div className="operator">=</div>
 
               {/* Result */}
-              <div className="relative p-2 border-l-2 border-r-2 border-slate-800 rounded-lg min-w-[140px]">
-                 <div className="flex flex-col gap-4">
+              <div className="matrix-container">
+                 <div className="result-vector">
                     {matA.map((row, i) => {
                        // Calculate dot product
                        const res = row[0]*vecB[0] + row[1]*vecB[1];
@@ -262,18 +262,18 @@ const MatrixMathGuide = () => {
                        return (
                           <div 
                             key={i} 
-                            className={`h-12 flex items-center justify-center px-4 rounded transition-all ${highlight ? 'bg-blue-600 text-white scale-110 shadow-lg' : 'bg-slate-100 text-slate-700'}`}
+                            className={`result-element ${highlight ? 'active' : ''}`}
                           >
                              {highlight ? (
-                               <span className="text-sm">{row[0]}×{vecB[0]} + {row[1]}×{vecB[1]} = <strong>{res}</strong></span>
+                               <span className="calculation-line small">{row[0]}×{vecB[0]} + {row[1]}×{vecB[1]} = <strong>{res}</strong></span>
                              ) : (
-                               <span className="font-bold">{res}</span>
+                               <span>{res}</span>
                              )}
                           </div>
                        )
                     })}
                  </div>
-                 <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-xs font-sans text-slate-500 font-bold">Vector (2x1)</div>
+                 <div className="matrix-label">Vector (2x1)</div>
               </div>
 
            </div>
@@ -282,56 +282,56 @@ const MatrixMathGuide = () => {
 
       {/* --- Section 3: Vector-Matrix --- */}
       {activeSection === 'vecmat' && (
-        <div className="bg-white p-8 rounded-xl shadow-sm border border-slate-200 animate-in fade-in slide-in-from-bottom-2">
-           <h3 className="text-xl font-bold text-slate-800 mb-4">Vector-Matrix Multiplication</h3>
-           <p className="text-slate-600 mb-8">
+        <div className="card">
+           <h3>Vector-Matrix Multiplication</h3>
+           <p>
              Used in <strong>Backward Pass</strong> (<em>xA</em>).
              <br />
              <strong>Analogy:</strong> "The Column-ist". The Vector interviews every <strong>Column</strong>.
            </p>
 
-           <div className="flex flex-col md:flex-row items-center justify-center gap-8 font-mono">
+           <div className="matrix-vector-visualization">
               
               {/* Row Vector */}
-              <div className="relative p-2 border-l-2 border-r-2 border-slate-800 rounded-lg">
-                  <div className="flex gap-4 p-2 bg-blue-50 rounded ring-2 ring-blue-200">
+              <div className="matrix-container">
+                  <div className="vector-container blue horizontal">
                     {rowVec.map((val, i) => (
-                        <div key={i} className="w-12 h-12 flex items-center justify-center bg-blue-200 text-blue-800 font-bold rounded">
+                        <div key={i} className="vector-element blue">
                            {val}
                         </div>
                     ))}
                   </div>
-                  <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-xs font-sans text-slate-500 font-bold">Row Vector (1x2)</div>
+                  <div className="matrix-label">Row Vector (1x2)</div>
               </div>
 
-              <div className="text-2xl text-slate-400">×</div>
+              <div className="operator">×</div>
 
               {/* Matrix */}
-              <div className="relative p-4 border-l-2 border-r-2 border-slate-800 rounded-lg">
-                 <div className="flex gap-4">
+              <div className="matrix-container">
+                 <div className="matrix horizontal">
                     {[0, 1].map((colIdx) => (
                        <div 
                           key={colIdx} 
-                          className={`flex flex-col gap-4 p-2 rounded cursor-pointer transition-colors ${hoveredCol === colIdx ? 'bg-green-100 ring-2 ring-green-400' : 'hover:bg-slate-50'}`}
+                          className={`matrix-col ${hoveredCol === colIdx ? 'active' : ''}`}
                           onMouseEnter={() => setHoveredCol(colIdx)}
                           onMouseLeave={() => setHoveredCol(null)}
                        >
                           {matVM.map((row, rowIdx) => (
-                             <div key={rowIdx} className="w-12 h-12 flex items-center justify-center bg-slate-100 rounded font-bold text-slate-700">
+                             <div key={rowIdx} className="matrix-element">
                                {row[colIdx]}
                              </div>
                           ))}
                        </div>
                     ))}
                  </div>
-                 <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-xs font-sans text-slate-500 font-bold">Matrix (2x2)</div>
+                 <div className="matrix-label">Matrix (2x2)</div>
               </div>
 
-              <div className="text-2xl text-slate-400">=</div>
+              <div className="operator">=</div>
 
               {/* Result */}
-              <div className="relative p-2 border-l-2 border-r-2 border-slate-800 rounded-lg">
-                 <div className="flex gap-4">
+              <div className="matrix-container">
+                 <div className="result-vector horizontal">
                     {[0, 1].map((i) => {
                        // Calculate dot product of rowVec and col i of Matrix
                        const res = rowVec[0]*matVM[0][i] + rowVec[1]*matVM[1][i];
@@ -339,18 +339,18 @@ const MatrixMathGuide = () => {
                        return (
                           <div 
                             key={i} 
-                            className={`w-24 h-12 flex items-center justify-center px-2 rounded transition-all ${highlight ? 'bg-purple-600 text-white scale-110 shadow-lg' : 'bg-slate-100 text-slate-700'}`}
+                            className={`result-element wide ${highlight ? 'active' : ''}`}
                           >
                              {highlight ? (
-                               <span className="text-xs font-bold">{rowVec[0]}×{matVM[0][i]} + ... = {res}</span>
+                               <span className="calculation-line small">{rowVec[0]}×{matVM[0][i]} + ... = {res}</span>
                              ) : (
-                               <span className="font-bold">{res}</span>
+                               <span>{res}</span>
                              )}
                           </div>
                        )
                     })}
                  </div>
-                 <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-xs font-sans text-slate-500 font-bold">Row Vector (1x2)</div>
+                 <div className="matrix-label">Row Vector (1x2)</div>
               </div>
 
            </div>
@@ -359,25 +359,25 @@ const MatrixMathGuide = () => {
 
        {/* --- Section 4: Outer Product --- */}
        {activeSection === 'outer' && (
-        <div className="bg-white p-8 rounded-xl shadow-sm border border-slate-200 animate-in fade-in slide-in-from-bottom-2">
-           <h3 className="text-xl font-bold text-slate-800 mb-4">The Outer Product</h3>
-           <p className="text-slate-600 mb-8">
+        <div className="card">
+           <h3>The Outer Product</h3>
+           <p>
              Crucial for <strong>Weight Updates</strong>. Creates a matrix from two vectors.
              <br />
              <strong>Analogy:</strong> "The Skyscraper". Tall meets Wide makes a Grid.
              <br/>
-             <code className="text-xs bg-slate-100 p-1 rounded">Matrix[i][j] = Col[i] * Row[j]</code>
+             <code>Matrix[i][j] = Col[i] * Row[j]</code>
            </p>
 
-           <div className="flex flex-col md:flex-row items-center justify-center gap-8 font-mono">
+           <div className="matrix-vector-visualization">
               
               {/* Col Vector */}
-              <div className="relative p-2 border-l-2 border-r-2 border-slate-800 rounded-lg">
-                  <div className="flex flex-col gap-2 p-2 bg-blue-50 rounded ring-2 ring-blue-200">
+              <div className="matrix-container">
+                  <div className="vector-container blue">
                     {colVec.map((val, i) => (
                        <div 
                         key={i} 
-                        className={`w-12 h-12 flex items-center justify-center text-blue-800 font-bold rounded transition-colors ${hoveredRow === i ? 'bg-blue-400 text-white' : 'bg-blue-200'}`}
+                        className={`vector-element blue ${hoveredRow === i ? 'active' : ''}`}
                         onMouseEnter={() => setHoveredRow(i)}
                         onMouseLeave={() => setHoveredRow(null)}
                       >
@@ -385,18 +385,18 @@ const MatrixMathGuide = () => {
                         </div>
                     ))}
                   </div>
-                  <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-xs font-sans text-slate-500 font-bold">Col (2x1)</div>
+                  <div className="matrix-label">Col (2x1)</div>
               </div>
 
-              <div className="text-2xl text-slate-400">×</div>
+              <div className="operator">×</div>
 
               {/* Row Vector */}
-              <div className="relative p-2 border-l-2 border-r-2 border-slate-800 rounded-lg">
-                 <div className="flex gap-2 p-2 bg-green-50 rounded ring-2 ring-green-200">
+              <div className="matrix-container">
+                 <div className="vector-container green horizontal">
                     {rowVecOut.map((val, i) => (
                        <div 
                         key={i} 
-                        className={`w-12 h-12 flex items-center justify-center text-green-800 font-bold rounded transition-colors ${hoveredCol === i ? 'bg-green-400 text-white' : 'bg-green-200'}`}
+                        className={`vector-element green ${hoveredCol === i ? 'active' : ''}`}
                         onMouseEnter={() => setHoveredCol(i)}
                         onMouseLeave={() => setHoveredCol(null)}
                       >
@@ -404,37 +404,34 @@ const MatrixMathGuide = () => {
                        </div>
                     ))}
                  </div>
-                 <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-xs font-sans text-slate-500 font-bold">Row (1x3)</div>
+                 <div className="matrix-label">Row (1x3)</div>
               </div>
 
-              <div className="text-2xl text-slate-400">=</div>
+              <div className="operator">=</div>
 
               {/* Result Matrix */}
-              <div className="relative p-4 bg-slate-50 rounded-xl border border-slate-200 shadow-inner">
-                  <div className="flex flex-col gap-2">
+              <div className="matrix-container">
+                  <div className="result-matrix">
                       {colVec.map((rVal, i) => (
-                         <div key={i} className="flex gap-2">
+                         <div key={i} className="result-matrix-row">
                             {rowVecOut.map((cVal, j) => {
                                const isActive = hoveredRow === i || hoveredCol === j;
                                const isTarget = hoveredRow === i && hoveredCol === j;
                                return (
                                   <div 
                                     key={j}
-                                    className={`w-16 h-16 flex items-center justify-center rounded border text-sm transition-all duration-300
-                                      ${isTarget ? 'bg-purple-600 text-white scale-110 font-bold shadow-lg border-purple-600' : 
-                                        isActive ? 'bg-purple-100 border-purple-200 text-purple-800' : 'bg-white border-slate-200 text-slate-400'}
-                                    `}
+                                    className={`result-matrix-element ${isTarget ? 'target' : isActive ? 'active' : ''}`}
                                     onMouseEnter={() => {setHoveredRow(i); setHoveredCol(j);}}
                                     onMouseLeave={() => {setHoveredRow(null); setHoveredCol(null);}}
                                   >
-                                     {isTarget ? rVal * cVal : rVal * cVal}
+                                     {rVal * cVal}
                                   </div>
                                )
                             })}
                          </div>
                       ))}
                   </div>
-                  <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-xs font-sans text-slate-500 font-bold">Matrix (2x3)</div>
+                  <div className="matrix-label">Matrix (2x3)</div>
               </div>
 
            </div>
@@ -443,90 +440,90 @@ const MatrixMathGuide = () => {
 
       {/* --- Section 5: Matrix-Matrix --- */}
       {activeSection === 'matmat' && (
-        <div className="bg-white p-8 rounded-xl shadow-sm border border-slate-200 animate-in fade-in slide-in-from-bottom-2">
-           <h3 className="text-xl font-bold text-slate-800 mb-4">Matrix-Matrix Multiplication</h3>
-           <p className="text-slate-600 mb-8">
+        <div className="card">
+           <h3>Matrix-Matrix Multiplication</h3>
+           <p>
              <strong>Analogy:</strong> "Run & Dive". Run along the Row, Dive down the Column.
            </p>
 
            {/* Dimensions Checker */}
-           <div className="bg-slate-100 p-4 rounded-lg mb-8 text-center font-mono flex flex-col items-center gap-2">
-              <div className="flex items-center justify-center gap-4 text-lg">
-                 <span className="bg-white px-3 py-2 rounded border border-slate-300 shadow-sm">
-                   2 × <span className="text-green-600 font-bold ring-2 ring-green-200 px-1 rounded">3</span>
+           <div className="dimensions-checker">
+              <div className="dimensions-checker-grid">
+                 <span className="dim-box">
+                   2 × <span className="dim-highlight">3</span>
                  </span>
-                 <span className="text-slate-400 font-bold">·</span>
-                 <span className="bg-white px-3 py-2 rounded border border-slate-300 shadow-sm">
-                   <span className="text-green-600 font-bold ring-2 ring-green-200 px-1 rounded">3</span> × 2
+                 <span className="dim-operator">·</span>
+                 <span className="dim-box">
+                   <span className="dim-highlight">3</span> × 2
                  </span>
-                 <ArrowRight className="w-5 h-5 text-slate-400" />
-                 <span className="bg-purple-100 px-3 py-2 rounded border border-purple-300 text-purple-800 font-bold shadow-sm">
+                 <ArrowRight style={{width: '1.25rem', height: '1.25rem', color: '#94a3b8'}} />
+                 <span className="dim-box result">
                    2 × 2
                  </span>
               </div>
-              <div className="flex items-center gap-2 text-sm text-green-700 mt-2 bg-green-50 px-3 py-1 rounded-full border border-green-200">
-                 <Check className="w-4 h-4" />
+              <div className="dim-match">
+                 <Check style={{width: '1rem', height: '1rem'}} />
                  Inner dimensions match.
               </div>
            </div>
 
             {/* The Domino Rule Visualizer */}
-            <div className="bg-yellow-50 border border-yellow-200 p-4 rounded-lg mt-4 mb-8 text-sm text-yellow-800 flex items-start gap-3 text-left mx-auto max-w-md shadow-sm">
-               <div className="mt-1 text-2xl">🀄</div>
+            <div className="domino-rule">
+               <div className="domino-icon">🀄</div>
                <div>
-                  <div className="font-bold text-yellow-900 mb-1">The "Domino Rule"</div>
-                  <div className="mb-2 leading-relaxed">
+                  <div className="domino-title">The "Domino Rule"</div>
+                  <div className="domino-text">
                      Just like dominoes, the touching numbers must match to connect.
                   </div>
-                  <div className="font-mono bg-white/60 px-2 py-1 rounded border border-yellow-300 inline-block">
-                     (Row × <span className="font-bold text-red-600 bg-yellow-200 px-1 rounded">Col</span>) • (<span className="font-bold text-red-600 bg-yellow-200 px-1 rounded">Row</span> × Col)
+                  <div className="domino-formula">
+                     (Row × <span className="domino-highlight">Col</span>) • (<span className="domino-highlight">Row</span> × Col)
                   </div>
                </div>
             </div>
 
-           <div className="flex flex-col lg:flex-row items-center justify-center gap-4 lg:gap-8 font-mono">
+           <div className="matrix-vector-visualization">
                
                {/* Matrix C (Rows) */}
-               <div className="relative group">
-                  <div className="grid grid-rows-2 gap-2">
+               <div className="matrix-container">
+                  <div className="matrix">
                       {matC.map((row, i) => (
-                         <div key={i} className={`flex gap-2 p-1 rounded ${hoveredRow === i ? 'bg-blue-100 ring-2 ring-blue-500' : ''}`}>
+                         <div key={i} className={`matrix-row small ${hoveredRow === i ? 'active' : ''}`}>
                             {row.map((val, j) => (
-                               <div key={j} className="w-10 h-10 flex items-center justify-center bg-slate-100 rounded font-bold text-slate-700 text-sm">
+                               <div key={j} className="matrix-element small">
                                   {val}
                                </div>
                             ))}
                          </div>
                       ))}
                   </div>
-                  <div className="text-center text-xs font-sans text-slate-500 mt-2 font-bold">2x3 Matrix</div>
+                  <div className="matrix-label">2x3 Matrix</div>
                </div>
 
-               <div className="text-xl text-slate-400">×</div>
+               <div className="operator">×</div>
 
                {/* Matrix D (Cols) */}
-               <div className="relative group">
-                  <div className="flex gap-2">
+               <div className="matrix-container">
+                  <div className="matrix horizontal">
                       {[0, 1].map((colIndex) => (
-                         <div key={colIndex} className={`flex flex-col gap-2 p-1 rounded ${hoveredCol === colIndex ? 'bg-green-100 ring-2 ring-green-500' : ''}`}>
+                         <div key={colIndex} className={`matrix-col small ${hoveredCol === colIndex ? 'active' : ''}`}>
                             {matD.map((row, rowIndex) => (
-                               <div key={rowIndex} className="w-10 h-10 flex items-center justify-center bg-slate-100 rounded font-bold text-slate-700 text-sm">
+                               <div key={rowIndex} className="matrix-element small">
                                   {row[colIndex]}
                                </div>
                             ))}
                          </div>
                       ))}
                   </div>
-                  <div className="text-center text-xs font-sans text-slate-500 mt-2 font-bold">3x2 Matrix</div>
+                  <div className="matrix-label">3x2 Matrix</div>
                </div>
 
-               <div className="text-xl text-slate-400">=</div>
+               <div className="operator">=</div>
 
                {/* Result Matrix */}
-               <div className="relative bg-slate-50 p-4 rounded-xl border border-slate-200 shadow-inner">
-                  <div className="grid grid-rows-2 gap-2">
+               <div className="matrix-container">
+                  <div className="result-matrix">
                       {[0, 1].map((i) => (
-                         <div key={i} className="flex gap-2">
+                         <div key={i} className="result-matrix-row">
                             {[0, 1].map((j) => {
                                // Calculation: Dot product of Row i from matC and Col j from matD
                                const val = matC[i][0]*matD[0][j] + 
@@ -540,7 +537,7 @@ const MatrixMathGuide = () => {
                                      key={j}
                                      onMouseEnter={() => { setHoveredRow(i); setHoveredCol(j); }}
                                      onMouseLeave={() => { setHoveredRow(null); setHoveredCol(null); }}
-                                     className={`w-16 h-16 flex items-center justify-center rounded font-bold transition-all duration-200 ${isActive ? 'bg-purple-600 text-white scale-110 shadow-lg' : 'bg-white border border-slate-300 hover:bg-purple-50'}`}
+                                     className={`result-matrix-element large ${isActive ? 'target' : ''}`}
                                   >
                                      {val}
                                   </button>
@@ -549,23 +546,23 @@ const MatrixMathGuide = () => {
                          </div>
                       ))}
                   </div>
-                  <div className="text-center text-xs font-sans text-slate-500 mt-2 font-bold">2x2 Result</div>
+                  <div className="matrix-label">2x2 Result</div>
                </div>
 
            </div>
 
            {hoveredRow !== null && hoveredCol !== null && (
-              <div className="mt-6 text-center bg-slate-900 text-white p-4 rounded-lg font-mono animate-in fade-in zoom-in duration-200 text-sm md:text-base">
-                 <div className="text-slate-400 text-xs mb-2 uppercase tracking-wide">Calculating Element [{hoveredRow}, {hoveredCol}]</div>
-                 <div className="flex flex-wrap justify-center gap-1 items-center">
-                    <span className="text-slate-400">(</span>
-                    <span className="text-blue-400">{matC[hoveredRow][0]}</span>×<span className="text-green-400">{matD[0][hoveredCol]}</span>
-                    <span className="text-slate-400">) + (</span>
-                    <span className="text-blue-400">{matC[hoveredRow][1]}</span>×<span className="text-green-400">{matD[1][hoveredCol]}</span>
-                    <span className="text-slate-400">) + (</span>
-                    <span className="text-blue-400">{matC[hoveredRow][2]}</span>×<span className="text-green-400">{matD[2][hoveredCol]}</span>
-                    <span className="text-slate-400">) = </span>
-                    <span className="text-yellow-400 font-bold">
+              <div className="calculation-details">
+                 <div className="calculation-details-title">Calculating Element [{hoveredRow}, {hoveredCol}]</div>
+                 <div className="calculation-details-body">
+                    <span className="dim-operator">(</span>
+                    <span className="blue-text">{matC[hoveredRow][0]}</span>×<span className="green-text">{matD[0][hoveredCol]}</span>
+                    <span className="dim-operator">) + (</span>
+                    <span className="blue-text">{matC[hoveredRow][1]}</span>×<span className="green-text">{matD[1][hoveredCol]}</span>
+                    <span className="dim-operator">) + (</span>
+                    <span className="blue-text">{matC[hoveredRow][2]}</span>×<span className="green-text">{matD[2][hoveredCol]}</span>
+                    <span className="dim-operator">) = </span>
+                    <span className="sum-result">
                         {matC[hoveredRow][0]*matD[0][hoveredCol] + 
                          matC[hoveredRow][1]*matD[1][hoveredCol] + 
                          matC[hoveredRow][2]*matD[2][hoveredCol]}
@@ -578,23 +575,23 @@ const MatrixMathGuide = () => {
 
       {/* --- Section 6: Transpose --- */}
       {activeSection === 'transpose' && (
-        <div className="bg-white p-8 rounded-xl shadow-sm border border-slate-200 animate-in fade-in slide-in-from-bottom-2">
-           <h3 className="text-xl font-bold text-slate-800 mb-4">The Transpose (A<sup>T</sup>)</h3>
-           <p className="text-slate-600 mb-8">
+        <div className="card">
+           <h3>The Transpose (A<sup>T</sup>)</h3>
+           <p>
              <strong>Flipping the Matrix.</strong> Rows become Columns, Columns become Rows.
              <br />
              Crucial for backprop: "Sending the signal back where it came from."
            </p>
 
-           <div className="flex flex-col md:flex-row items-center justify-center gap-8 font-mono">
+           <div className="matrix-vector-visualization">
              
-             <div className="text-center">
-               <div className="font-bold text-slate-500 mb-2">Original A (2x3)</div>
-               <div className="grid grid-rows-2 gap-2 p-4 bg-slate-50 rounded-xl border border-slate-200">
+             <div className="transpose-container">
+               <div className="transpose-label">Original A (2x3)</div>
+               <div className="matrix-display">
                   {matT.map((row, i) => (
-                     <div key={i} className="flex gap-2">
+                     <div key={i} className="matrix-row small">
                         {row.map((val, j) => (
-                           <div key={j} className={`w-12 h-12 flex items-center justify-center rounded font-bold bg-white border border-slate-300 text-slate-700 ${hoveredRow === i ? 'bg-blue-100 border-blue-400' : ''}`}
+                           <div key={j} className={`matrix-element small ${hoveredRow === i ? 'active' : ''}`}
                                 onMouseEnter={() => setHoveredRow(i)} onMouseLeave={() => setHoveredRow(null)}>
                               {val}
                            </div>
@@ -604,16 +601,16 @@ const MatrixMathGuide = () => {
                </div>
              </div>
 
-             <ArrowRight className="w-8 h-8 text-slate-300" />
+             <ArrowRight style={{width: '2rem', height: '2rem', color: '#cbd5e1'}} />
 
-             <div className="text-center">
-               <div className="font-bold text-slate-500 mb-2">Transpose A<sup>T</sup> (3x2)</div>
-               <div className="flex gap-2 p-4 bg-slate-50 rounded-xl border border-slate-200">
-                   {matT.map((row, i) => ( // Iterating original rows acts as columns here
-                      <div key={i} className={`flex flex-col gap-2 ${hoveredRow === i ? 'ring-2 ring-blue-400 rounded' : ''}`}>
-                         {row.map((val, j) => (
-                            <div key={j} className={`w-12 h-12 flex items-center justify-center rounded font-bold bg-white border border-slate-300 text-slate-700 ${hoveredRow === i ? 'bg-blue-100' : ''}`}>
-                              {val}
+             <div className="transpose-container">
+               <div className="transpose-label">Transpose A<sup>T</sup> (3x2)</div>
+               <div className="matrix-display horizontal">
+                   {matT[0].map((_, colIndex) => (
+                      <div key={colIndex} className={`matrix-col small ${hoveredRow === colIndex ? 'active' : ''}`}>
+                         {matT.map((row, rowIndex) => (
+                            <div key={rowIndex} className={`matrix-element small ${hoveredRow === rowIndex ? 'active' : ''}`}>
+                              {row[colIndex]}
                             </div>
                          ))}
                       </div>
@@ -623,7 +620,7 @@ const MatrixMathGuide = () => {
 
            </div>
            
-           <div className="text-center mt-6 text-sm text-slate-500">
+           <div className="transpose-explanation">
               Hover over the <strong>Rows</strong> on the left to see them become <strong>Columns</strong> on the right.
            </div>
         </div>
@@ -631,24 +628,24 @@ const MatrixMathGuide = () => {
 
       {/* --- Section 7: Element-wise --- */}
       {activeSection === 'element' && (
-        <div className="bg-white p-8 rounded-xl shadow-sm border border-slate-200 animate-in fade-in slide-in-from-bottom-2">
-           <h3 className="text-xl font-bold text-slate-800 mb-4">Element-wise (Hadamard) Product</h3>
-           <p className="text-slate-600 mb-8">
+        <div className="card">
+           <h3>Element-wise (Hadamard) Product</h3>
+           <p>
              <strong>Simply multiplying matching cells.</strong> 
              <br />
              Denoted as A ⊙ B. Used for activation functions (e.g., ReLU'(x) * grad).
              <br/>
-             <span className="text-red-500 text-sm font-bold">⚠️ Not the same as Matrix Multiplication!</span>
+             <span className="warning-text">⚠️ Not the same as Matrix Multiplication!</span>
            </p>
 
-           <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8 font-mono">
+           <div className="matrix-vector-visualization">
              
              {/* Matrix 1 */}
-             <div className="grid grid-rows-2 gap-2">
+             <div className="matrix-display">
                  {matE1.map((row, i) => (
-                    <div key={i} className="flex gap-2">
+                    <div key={i} className="matrix-row small">
                        {row.map((val, j) => (
-                          <div key={j} className={`w-12 h-12 flex items-center justify-center bg-blue-100 rounded font-bold text-blue-800 transition-transform ${hoveredRow === i && hoveredCol === j ? 'scale-110 ring-2 ring-blue-400' : ''}`}
+                          <div key={j} className={`matrix-element small blue ${hoveredRow === i && hoveredCol === j ? 'active' : ''}`}
                                onMouseEnter={() => {setHoveredRow(i); setHoveredCol(j)}} onMouseLeave={() => {setHoveredRow(null); setHoveredCol(null)}}>
                              {val}
                           </div>
@@ -657,14 +654,14 @@ const MatrixMathGuide = () => {
                  ))}
              </div>
 
-             <div className="text-2xl text-slate-400">⊙</div>
+             <div className="operator">⊙</div>
 
              {/* Matrix 2 */}
-             <div className="grid grid-rows-2 gap-2">
+             <div className="matrix-display">
                  {matE2.map((row, i) => (
-                    <div key={i} className="flex gap-2">
+                    <div key={i} className="matrix-row small">
                        {row.map((val, j) => (
-                          <div key={j} className={`w-12 h-12 flex items-center justify-center bg-green-100 rounded font-bold text-green-800 transition-transform ${hoveredRow === i && hoveredCol === j ? 'scale-110 ring-2 ring-green-400' : ''}`}
+                          <div key={j} className={`matrix-element small green ${hoveredRow === i && hoveredCol === j ? 'active' : ''}`}
                                onMouseEnter={() => {setHoveredRow(i); setHoveredCol(j)}} onMouseLeave={() => {setHoveredRow(null); setHoveredCol(null)}}>
                              {val}
                           </div>
@@ -673,16 +670,16 @@ const MatrixMathGuide = () => {
                  ))}
              </div>
 
-             <div className="text-2xl text-slate-400">=</div>
+             <div className="operator">=</div>
 
              {/* Result */}
-             <div className="grid grid-rows-2 gap-2 bg-slate-50 p-4 rounded-xl border border-slate-200">
+             <div className="matrix-display">
                  {matE1.map((row, i) => (
-                    <div key={i} className="flex gap-2">
+                    <div key={i} className="matrix-row small">
                        {row.map((val, j) => {
                           const res = val * matE2[i][j];
                           return (
-                            <div key={j} className={`w-16 h-12 flex items-center justify-center bg-white border border-slate-300 rounded font-bold text-slate-800 transition-all ${hoveredRow === i && hoveredCol === j ? 'bg-purple-600 text-white scale-110 shadow-lg' : ''}`}
+                            <div key={j} className={`matrix-element small purple ${hoveredRow === i && hoveredCol === j ? 'active' : ''}`}
                                  onMouseEnter={() => {setHoveredRow(i); setHoveredCol(j)}} onMouseLeave={() => {setHoveredRow(null); setHoveredCol(null)}}>
                                {res}
                             </div>
@@ -1544,31 +1541,27 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-800 font-sans selection:bg-blue-200">
+    <div id="app-container">
       
-      <header className="bg-white border-b border-slate-200 sticky top-0 z-50">
-        <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold">
-              <RotateCcw className="w-5 h-5" />
+      <header>
+        <div className="header-content">
+          <div className="header-title">
+            <div className="header-logo">
+              <RotateCcw style={{width: '1.25rem', height: '1.25rem'}} />
             </div>
-            <h1 className="font-bold text-lg tracking-tight">Backprop<span className="text-blue-600">Vis</span></h1>
+            <h1 className="header-text">Backprop<span>Vis</span></h1>
           </div>
           
-          <nav className="hidden md:flex gap-1">
+          <nav>
             {tabs.map((tab) => {
               const Icon = tab.icon;
               return (
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2 ${
-                    activeTab === tab.id 
-                      ? 'bg-slate-100 text-blue-700' 
-                      : 'text-slate-500 hover:bg-slate-50 hover:text-slate-700'
-                  }`}
+                  className={activeTab === tab.id ? 'active' : ''}
                 >
-                  <Icon className="w-4 h-4" />
+                  <Icon style={{width: '1rem', height: '1rem'}} />
                   {tab.label}
                 </button>
               );
@@ -1577,26 +1570,22 @@ export default function App() {
         </div>
       </header>
 
-      <main className="max-w-5xl mx-auto px-4 py-8">
+      <main>
         
         {/* Mobile Nav */}
-        <div className="md:hidden mb-6 flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+        <div className="mobile-nav">
            {tabs.map((tab) => (
               <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap flex-shrink-0 ${
-                    activeTab === tab.id 
-                      ? 'bg-blue-600 text-white shadow-md' 
-                      : 'bg-white text-slate-600 border border-slate-200'
-                  }`}
+                  className={activeTab === tab.id ? 'active' : ''}
                 >
                   {tab.label}
                 </button>
            ))}
         </div>
 
-        <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+        <div className="content-container">
           {activeTab === 'intro' && <ChainRuleIntro />}
           {activeTab === 'math' && <MatrixMathGuide />}
           {activeTab === 'simple' && <SimpleChain />}
@@ -1604,11 +1593,11 @@ export default function App() {
           {activeTab === 'transformer' && <TransformerBackprop />}
         </div>
 
-        <div className="mt-12 p-6 bg-blue-50 rounded-xl border border-blue-100 flex gap-4 items-start">
-          <Info className="w-6 h-6 text-blue-600 flex-shrink-0 mt-1" />
+        <div className="info-box">
+          <Info style={{width: '1.5rem', height: '1.5rem', flexShrink: 0, marginTop: '0.25rem'}} />
           <div>
-            <h4 className="font-bold text-blue-800 mb-1">Why is this important?</h4>
-            <p className="text-sm text-blue-700 leading-relaxed">
+            <h4 className="info-box-title">Why is this important?</h4>
+            <p className="info-box-text">
               Backpropagation is the engine of modern AI. It allows models to learn from their mistakes by calculating exactly how much each parameter (weight) contributed to the error. Whether it's a simple regression, a deep neural net, or a massive LLM like GPT-4, the underlying mechanism is simply the chain rule of calculus applied at scale.
             </p>
           </div>
